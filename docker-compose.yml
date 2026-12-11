@@ -1,0 +1,14 @@
+services:
+  the-decompressor:
+    build: .
+    image: black-october/the-decompressor:1.0.0
+    ports:
+      - "8098:8098"
+    environment:
+      # Local end-to-end test value. The Adwa platform overrides FLAG with the
+      # per-player HMAC flag at runtime.
+      - FLAG=AdwaCTF{local_test_flag}
+    networks: [chall]
+networks:
+  chall:
+    driver: bridge
